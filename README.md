@@ -1,6 +1,11 @@
 # GeoIntA1
 
-GeoIntA1 is a Codex/Claude skill for photo geolocation and OSINT-style location checks.
+A photo geolocation skill for AI agents. Give it a photo, it works through the evidence in order: EXIF and GPS metadata first, then visual clues like signs, plates, scripts, driving side and street furniture, checked against bundled lookup data, and returns a ranked shortlist of places with the reasoning for each.
+
+Built for Codex and Claude as a SKILL.md skill, with Python tools for metadata extraction, clue lookups and verification, plus a small FastAPI web wrapper for trying it in a browser.
+
+What it is not: it does not identify people, and it does not promise an exact address from a single image. It narrows the search and shows its evidence.
+
 
 ## Install
 
@@ -71,3 +76,14 @@ Notes:
 - This directory contains no OpenStreetMap data; `gazetteer.py` and `osm.py` query Overpass live.
 
 Source names and quoted source notes stay in their original language. Maintained annotations (including curated driving-side notes and unverified municipality hints) are in English; the agent explains source evidence in the user's language.
+
+## Who this is for
+
+- OSINT practice: structured clue-checking instead of guessing from one detail
+- Journalism verification: a second pass on where a photo was taken
+- Travel photo sorting: recovering locations for photos with no GPS data
+- Agent builders: a ready-made SKILL.md skill with Python tools to call
+
+## Contributing
+
+Bug reports and clue datasets are welcome — open an issue.
